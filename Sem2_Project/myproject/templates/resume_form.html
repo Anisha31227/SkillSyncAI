@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Resume Builder</title>
+
+<style>
+
+/* BODY */
+body{
+    font-family:Segoe UI;
+    margin:0;
+    background:#f4f6fb;
+}
+
+/* COMMON HEADER */
+.header{
+    background:#1e3a8a;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header h2{
+    margin:0;
+}
+
+.nav a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.nav a:hover{
+    text-decoration:underline;
+}
+
+/* MAIN CONTAINER */
+.main{
+    padding:30px;
+}
+
+/* FORM CONTAINER */
+.container{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* HEADING */
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#f7f7f9;
+}
+
+/* INPUT */
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-weight: bold;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:12px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#1e40af;
+}
+
+/* ERROR */
+.error{
+    color:red;
+    font-size:13px;
+}
+
+/* PAGE HEADER */
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.page-header h3{
+    margin:0;
+    color:#1e293b;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+     <h2 style="margin-left: 330px;font-size: 25px;">SkillSync AI - Intelligent Career Guidance & Skill Gap Analyzer</h2>
+    <div class="nav">
+        <a href="/dashboard" style="font-size: 20px; margin-right: 20px;">Back</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="container">
+
+<!-- PAGE TITLE -->
+<div class="page-header">
+    <h3>📄 Build Your Resume</h3>
+</div>
+
+<form method="POST" onsubmit="return validateForm()">
+{% csrf_token %}
+
+<label>SSC Percentage :</label>
+<input type="number" name="ssc_percentage" step="0.01">
+
+<label>HSC Percentage :</label>
+<input type="number" name="hsc_percentage" step="0.01">
+
+<label>Technical Skills (comma separated) :</label>
+<input type="text" name="skills" placeholder="Python, Java, React">
+
+<label>Hobbies :</label>
+<textarea name="hobbies" id="hobbies"></textarea>
+
+<label>Projects :</label>
+<textarea name="projects" placeholder="Project1|Description|Tech, Project2|Desc|Tech"></textarea>
+
+<label>Certifications :</label>
+<textarea name="certifications" placeholder="Course|Platform|Year"></textarea>
+
+<button type="submit" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Generate Resume 🚀</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+function validateForm(){
+
+let phone = document.getElementById("phone")?.value;
+
+if(phone){
+    if(phone.length != 10 || isNaN(phone)){
+        document.getElementById("phoneError").innerText = "Enter valid 10 digit phone number";
+        return false;
+    }
+}
+
+return true;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Upload Resume - SkillGap AI</title>
+
+<style>
+
+/* BODY */
+body{
+    font-family:Segoe UI;
+    margin:0;
+    background:linear-gradient(120deg,#f3f4f7,#f1f1f4);
+}
+
+/* COMMON HEADER */
+.header{
+    background:#1e3a8a;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header h2{
+    margin:0;
+}
+
+.nav a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.nav a:hover{
+    text-decoration:underline;
+}
+
+/* MAIN CENTER */
+.main{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:calc(100vh - 70px);
+}
+
+/* UPLOAD BOX */
+.upload-box{
+    background:white;
+    padding:40px;
+    width:400px;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+/* FILE INPUT */
+input[type="file"]{
+    margin-top:20px;
+}
+
+/* BUTTON */
+button{
+    margin-top:20px;
+    padding:12px;
+    width:100%;
+    background:#2563eb;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+button:hover{
+    background:#1e40af;
+}
+
+/* BACK */
+.back{
+    margin-top:15px;
+}
+
+.back a{
+    text-decoration:none;
+    color:#2563eb;
+}
+
+.back a:hover{
+    text-decoration:underline;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+     <h2 style="margin-left: 330px;font-size: 25px;">SkillSync AI - Intelligent Career Guidance & Skill Gap Analyzer</h2>
+    <div class="nav">
+        <a href="/dashboard" style="font-size: 20px; margin-right: 20px;">Back</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="upload-box">
+
+<h2>Upload Your Resume</h2>
+
+<p>Hello {{ user.full_name }}</p>
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<input type="file" name="resume" required>
+
+<button type="submit">Upload Resume</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

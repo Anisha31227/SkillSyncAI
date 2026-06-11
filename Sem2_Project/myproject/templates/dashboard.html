@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Dashboard - SkillGap AI</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+display:flex;
+height:100vh;
+background:#f4f6fb;
+}
+
+.sidebar{
+width:230px;
+background:#1e3a8a;
+color:white;
+padding:25px;
+}
+
+.sidebar h2{
+margin-bottom:30px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar ul li{
+padding:12px;
+margin-bottom:10px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.sidebar ul li:hover{
+background:#2563eb;
+}
+
+.main{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+.header{
+background:white;
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo{
+font-size:20px;
+font-weight:bold;
+color:#2563eb;
+}
+
+.profile{
+display:flex;
+gap:15px;
+align-items:center;
+}
+
+.logout{
+background:#ef4444;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.logout:hover{
+background:#dc2626;
+}
+
+.content{
+padding:30px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card h3{
+color:#555;
+margin-bottom:10px;
+}
+
+.card p{
+font-size:24px;
+font-weight:bold;
+color:#2563eb;
+}
+
+/* MODAL BACKGROUND */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    justify-content:center;
+    align-items:center;
+}
+
+/* MODAL BOX */
+.modal-content{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    width:300px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* BUTTONS */
+.modal-buttons{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.yes-btn{
+    flex:1;
+    background:#dc2626;
+    color:white;
+    border:none;
+    padding:10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.cancel-btn{
+    flex:1;
+    background:#64748b;
+    color:white;
+    border:none;
+    padding:10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.yes-btn:hover{
+    background:#b91c1c;
+}
+
+.cancel-btn:hover{
+    background:#475569;
+}
+.logout-btn{
+    background:#dc2626;
+    color:white;
+    border:none;
+    padding:8px 18px;
+    border-radius:6px;
+    font-size:14px;
+    font-weight:500;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+/* Hover Effect */
+.logout-btn:hover{
+    background:#b91c1c;
+    transform:translateY(-1px);
+}
+
+/* Click Effect */
+.logout-btn:active{
+    transform:scale(0.97);
+}
+
+/* Optional: subtle shadow */
+.logout-btn{
+    box-shadow:0 4px 10px rgba(220,38,38,0.3);
+}
+
+/* Progress Bar Container */
+.progress-container {
+    width: 100%;
+    background: #e5e7eb; /* light gray */
+    border-radius: 12px;
+    height: 28px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+/* Progress Bar Fill */
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #16a34a, #22c55e); /* green gradient */
+    width: 0%;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: width 1.5s ease-in-out;
+}
+
+/* Percentage Text */
+.progress-text {
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<h2>DASHBOARD</h2>
+
+<ul>
+<li><a href="/resume-form/" style="color:white;text-decoration:none;">📄 Build Resume</a></li>
+<li>📄 <a href="/upload-resume" style="color:white;text-decoration:none;">Upload Resume</a></li>
+<li><a href="/skill-gap" style="color:white;text-decoration:none;">📊 Skill Gap Analysis</a></li>
+<li><a href="/career-recommendation" style="color:white;text-decoration:none;">💼 Career Recommendation</a></li>
+<li><a href="/learning-roadmap" style="color:white;text-decoration:none;">📚 Learning Roadmap</a></li>
+<li><a href="/market-trends" style="color:white;text-decoration:none;">📈 Market Trends</a></li>
+<li><a href="/chatbot-page/"  style="color:white;text-decoration:none;">💬Open AI Chatbot</a></li>
+
+</ul>
+
+</div>
+
+
+<!-- Main Area -->
+
+<div class="main">
+
+<!-- Header -->
+
+<div class="header">
+
+<div class="logo"><h2 style="font-weight: bold;font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;margin-left: 30px;">SkillSync AI - Intelligent Career Guidence and Skill Gap Analyzer</h2></div>
+
+<div class="profile">
+
+<!-- <span style="font-weight: bold;">👤 {{ user.full_name }}</span> -->
+ <a href="/profile" style="color:white;text-decoration:none; color: black; font-weight: bold; margin-right: 5px;font-size: 15px;">👤{{ user.full_name }}</a>
+<button class="logout-btn" onclick="confirmLogout()">Logout</button>
+
+</div>
+
+</div>
+
+
+<!-- Dashboard Content -->
+
+<div class="content">
+
+<!-- <h2>Welcome {{ user.full_name }}</h2> -->
+<br>
+<div class="cards">
+
+<div class="card">
+    <h3>Detected Skills</h3>
+    <ul>
+    {% for s in skills %}
+    <li>{{ s.skill.skill_name }}</li>
+    {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+<h3>Recommended Career</h3>
+<p>{{ recommended_career }}</p>
+</div>
+
+<div class="card">
+    <h3>Skill Match %</h3>
+    <div class="progress-container">
+        <div class="progress-bar" style="width: {{ skill_match }}%;">
+            <span class="progress-text">{{ skill_match }}%</span>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+<h3>Missing Skills</h3>
+<p>
+{% for skill in missing_skills %}
+{{ skill }},
+{% endfor %}
+</p>
+</div>
+
+
+{% if user.resume_file %}
+
+<p style="font-weight: bold;">Resume Uploaded ✅</p>
+
+<a href="{{ user.resume_file.url }}">View Resume</a>
+
+{% else %}
+
+<p>No Resume Uploaded</p>
+
+<a href="/upload-resume">Upload Resume</a>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+<div id="logoutModal" class="modal">
+    <div class="modal-content">
+        <h3>Logout Confirmation</h3>
+        <p>Are you sure you want to logout?</p>
+
+        <div class="modal-buttons">
+            <button class="yes-btn" onclick="logoutUser()">Yes</button>
+            <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+</body>
+<script>
+    function confirmLogout(){
+    document.getElementById('logoutModal').style.display = 'flex';
+}
+
+function closeModal(){
+    document.getElementById('logoutModal').style.display = 'none';
+}
+
+function logoutUser(){
+    window.location.href = "/logout";
+}
+</script>
+</html>

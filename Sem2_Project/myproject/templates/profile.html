@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Profile - SkillGap AI</title>
+
+<style>
+body{
+    font-family:'Segoe UI';
+    margin:0;
+    background:#f1f5f9;
+}
+
+/* HEADER */
+.header{
+    background:#1e3a8a;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header h2{
+    margin:0;
+}
+
+.nav a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.nav a:hover{
+    text-decoration:underline;
+}
+
+/* MAIN */
+.container{
+    display:flex;
+    justify-content:center;
+    margin-top:40px;
+}
+
+/* PROFILE CARD */
+.profile-box{
+    background:white;
+    padding:30px;
+    width:450px;
+    border-radius:15px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* PROFILE HEADER */
+.profile-header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.avatar{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:linear-gradient(120deg,#2563eb,#4f46e5);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:30px;
+    margin:0 auto 10px;
+}
+
+.profile-header h3{
+    margin:5px 0;
+}
+
+/* FORM */
+.form-group{
+    margin-top:12px;
+}
+
+label{
+    font-size:13px;
+    font-weight:600;
+    color:#334155;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #cbd5e1;
+    border-radius:6px;
+    font-size:14px;
+}
+
+input:focus, textarea:focus{
+    border-color:#2563eb;
+    outline:none;
+}
+
+input[readonly], textarea[readonly]{
+    background:#e2e8f0;
+}
+
+/* BUTTON GROUP */
+.button-group{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.btn{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:500;
+}
+
+/* BUTTON COLORS */
+.edit-btn{
+    background:#2563eb;
+    color:white;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.save-btn{
+    background:#16a34a;
+    color:white;
+    display:none;
+     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.cancel-btn{
+    background:#dc2626;
+    color:white;
+    display:none;
+     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+   <h2 style="margin-left: 330px;font-size: 25px;">SkillSync AI - Intelligent Career Guidance & Skill Gap Analyzer</h2>
+    <div class="nav">
+        <a href="/dashboard" style="font-size: 20px; margin-right: 20px;">Back</a>
+        <!-- <button onclick="confirmDelete()">Delete Account</button> -->
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+<div class="profile-box">
+
+<!-- PROFILE TOP -->
+<div class="profile-header">
+    <div class="avatar">
+        {{ user.full_name|slice:":1" }}
+    </div>
+    <h3>{{ user.full_name }}</h3>
+</div>
+
+<form method="POST" id="profileForm">
+{% csrf_token %}
+
+<div class="form-group">
+<label>Full Name :</label>
+<input type="text" name="full_name" value="{{ user.full_name }}" readonly>
+</div>
+
+<div class="form-group">
+<label>Email :</label>
+<input type="email" name="email" value="{{ user.email }}" readonly>
+</div>
+
+<div class="form-group">
+<label>Address :</label>
+<textarea name="address" readonly>{{ user.address }}</textarea>
+</div>
+
+<div class="form-group">
+<label>Phone Number :</label>
+<input type="text" name="phone" value="{{ user.phone }}" readonly>
+</div>
+
+<div class="form-group">
+<label>Education :</label>
+<input type="text" name="education" value="{{ user.education }}" readonly>
+</div>
+
+<div class="form-group">
+<label>Interest Field :</label>
+<input type="text" name="interest" value="{{ user.interest_field }}" readonly>
+</div>
+
+<div class="form-group">
+<label>Degree Percentage :</label>
+<input type="number" step="0.01" name="degree_percentage"
+       value="{{ user.degree_percentage }}" readonly>
+</div>
+
+<!-- BUTTONS -->
+<div class="button-group">
+
+<button type="button" class="btn edit-btn" onclick="enableEdit()">Edit</button>
+
+<button type="submit" class="btn save-btn">Save</button>
+
+<button type="button" class="btn cancel-btn" onclick="cancelEdit()">Cancel</button>
+
+</div>
+
+</form>
+
+</div>
+</div>
+
+<script>
+const form = document.getElementById('profileForm');
+const inputs = form.querySelectorAll('input, textarea');
+
+let originalData = {};
+
+// STORE ORIGINAL
+function storeOriginalData(){
+    inputs.forEach(input => {
+        originalData[input.name] = input.value;
+    });
+}
+
+// ENABLE EDIT
+function enableEdit(){
+    storeOriginalData();
+
+    inputs.forEach(input => {
+        if(input.name !== "email"){
+            input.removeAttribute('readonly');
+        }
+    });
+
+    document.querySelector('.edit-btn').style.display = 'none';
+    document.querySelector('.save-btn').style.display = 'block';
+    document.querySelector('.cancel-btn').style.display = 'block';
+}
+
+// CANCEL
+function cancelEdit(){
+    inputs.forEach(input => {
+        input.value = originalData[input.name];
+        input.setAttribute('readonly', true);
+    });
+
+    document.querySelector('.edit-btn').style.display = 'block';
+    document.querySelector('.save-btn').style.display = 'none';
+    document.querySelector('.cancel-btn').style.display = 'none';
+}
+
+// VALIDATION
+form.addEventListener('submit', function(e) {
+    const phone = form.querySelector('[name="phone"]').value;
+    const degreeField = form.querySelector('[name="degree_percentage"]');
+    const degree = parseFloat(degreeField.value);
+
+    if(phone && !/^\d{10}$/.test(phone)){
+        alert("Phone must be exactly 10 digits!");
+        e.preventDefault();
+    }
+
+    if(degreeField.value && (degree < 0 || degree > 100)){
+        alert("Degree must be between 0 and 100!");
+        e.preventDefault();
+    }
+});
+
+function confirmDelete(){
+    if(confirm("Are you sure you want to delete your account?")){
+        window.location.href = "/delete-account/";
+    }
+}
+</script>
+
+</body>
+</html>

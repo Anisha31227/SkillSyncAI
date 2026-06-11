@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Market Trends</title>
+
+<style>
+
+/* BODY */
+body{
+    font-family:Segoe UI;
+    margin:0;
+    background:#f4f6fb;
+}
+
+/* COMMON HEADER */
+.header{
+    background:#1e3a8a;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header h2{
+    margin:0;
+}
+
+.nav a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.nav a:hover{
+    text-decoration:underline;
+}
+
+/* MAIN CONTAINER */
+.container{
+    padding:30px;
+}
+
+/* PAGE TITLE */
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.page-header h2{
+    margin:0;
+    color:#1e293b;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    border-radius:10px;
+    overflow:hidden;
+}
+
+th,td{
+    padding:15px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+th{
+    background:#2563eb;
+    color:white;
+}
+
+tr:hover{
+    background:#f1f5f9;
+}
+
+/* BACK LINK */
+.back{
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+     <h2 style="margin-left: 330px;font-size: 25px;">SkillSync AI - Intelligent Career Guidance & Skill Gap Analyzer</h2>
+    <div class="nav">
+        <a href="/dashboard" style="font-size: 20px; margin-right: 20px;">Back</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+    <h2>Market Trends</h2>
+</div>
+
+<table>
+
+<tr>
+    <th>Skill</th>
+    <th>Demand (%)</th>
+    <th>Average Salary (₹)</th>
+</tr>
+
+{% for t in trends %}
+
+<tr>
+    <td>{{ t.skill.skill_name }}</td>
+    <td>{{ t.demand_percentage }}%</td>
+    <td>{{ t.avg_salary|floatformat:2 }} LPA</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup - SkillGap AI</title>
+
+<style>
+body{
+    font-family:'Segoe UI';
+    margin:0;
+    background:#f1f5f9; /* SAME AS PROFILE */
+}
+
+/* HEADER */
+.header{
+    background:#1e3a8a;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header h2{
+    margin:0;
+}
+
+.nav a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.nav a:hover{
+    text-decoration:underline;
+}
+
+/* MAIN */
+.container{
+    display:flex;
+    justify-content:center;
+    margin-top:40px;
+}
+
+/* FORM CARD (same as profile-box) */
+.form-box{
+    background:white;
+    padding:30px;
+    width:420px;
+    border-radius:15px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* TITLE */
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+/* FORM */
+.form-group{
+    margin-top:12px;
+}
+
+label{
+    font-size:13px;
+    font-weight:600;
+    color:#334155;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #cbd5e1;
+    border-radius:6px;
+    font-size:14px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+input:focus, textarea:focus{
+    border-color:#2563eb;
+    outline:none;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    margin-top:20px;
+    padding:12px;
+    background:#2563eb;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+button:hover{
+    background:#1e40af;
+}
+
+/* LINKS */
+.login-link, .home-link{
+    text-align:center;
+    margin-top:15px;
+}
+
+/* ERROR */
+.error-box{
+    background:#fee2e2;
+    color:#b91c1c;
+    padding:10px;
+    border-radius:5px;
+    margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+     <h2 style="margin-left: 330px;font-size: 25px;">SkillSync AI - Intelligent Career Guidance & Skill Gap Analyzer</h2>
+    <div class="nav">
+        <a href="/" style="font-size: 20px; margin-right: 20px;">Home</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+<div class="form-box">
+
+<h2>Create Account</h2>
+
+{% if errors %}
+<div class="error-box">
+    {% for error in errors %}
+        <p>{{ error }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="form-group">
+<label>Full Name :</label>
+<input type="text" name="full_name" required>
+</div>
+
+<div class="form-group">
+<label>Email :</label>
+<input type="email" name="email" required>
+</div>
+
+<div class="form-group">
+<label>Address :</label>
+<textarea name="address" required></textarea>
+</div>
+
+<div class="form-group">
+<label>Phone Number :</label>
+<input type="text" name="phone" placeholder="10 digits">
+</div>
+
+<div class="form-group">
+<label>Education :</label>
+<input type="text" name="education">
+</div>
+
+<div class="form-group">
+<label>Percentage :</label>
+<input type="number" step="0.01" name="degree_percentage">
+</div>
+
+
+<div class="form-group">
+<label>Interest Field :</label>
+<input type="text" name="interest">
+</div>
+
+<div class="form-group">
+<label>Password :</label>
+<input type="password" name="password" required>
+</div>
+
+<button type="submit">Signup Here</button>
+
+</form>
+
+<div class="login-link">
+Already have an account? <a href="/login">Login</a>
+</div>
+</div>
+</div>
+
+<script>
+const form = document.querySelector('form');
+
+form.addEventListener('submit', function(e) {
+    const phone = form.querySelector('[name="phone"]').value;
+    const degreeField = form.querySelector('[name="degree_percentage"]');
+    const degree = parseFloat(degreeField.value);
+
+    if(phone && !/^\d{10}$/.test(phone)){
+        alert("Phone number must be exactly 10 digits!");
+        e.preventDefault();
+    }
+
+    if(degreeField.value && (degree < 0 || degree > 100)){
+        alert("Degree must be between 0 and 100!");
+        e.preventDefault();
+    }
+});
+</script>
+
+</body>
+</html>

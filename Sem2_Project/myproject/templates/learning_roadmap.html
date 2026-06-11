@@ -1,0 +1,307 @@
+{% load custom_filters %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Learning Roadmap</title>
+
+<style>
+
+body{
+    font-family:Segoe UI;
+    margin:0;
+    background:#f4f6fb;
+}
+
+/* HEADER (SAME AS ALL PAGES) */
+.header{
+    background:#1e3a8a;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header h2{
+    margin:0;
+}
+
+.nav a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.nav a:hover{
+    text-decoration:underline;
+}
+
+/* MAIN CONTAINER */
+.container{
+    padding:30px;
+}
+
+/* Page Title Section */
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.page-header h2{
+    margin:0;
+    color:#1e293b;
+}
+
+/* Card */
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    margin-bottom:25px;
+}
+
+.highlight{
+    color:#2563eb;
+    font-weight:bold;
+    font-size:20px;
+}
+
+/* Badge */
+.badge{
+    display:inline-block;
+    background:#e0ecff;
+    color:#2563eb;
+    padding:6px 12px;
+    border-radius:20px;
+    margin:5px;
+    font-size:14px;
+}
+
+/* Table */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    border-radius:12px;
+    overflow:hidden;
+}
+
+th,td{
+    padding:15px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+th{
+    background:#2563eb;
+    color:white;
+}
+
+tr:hover{
+    background:#f1f5f9;
+}
+
+/* Status */
+.completed{
+    color:green;
+    font-weight:bold;
+}
+
+.pending{
+    color:red;
+}
+
+/* Progress */
+.progress-container{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.progress-bar{
+    width:120px;
+    background:#e5e7eb;
+    border-radius:6px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    background:#22c55e;
+    color:white;
+    text-align:center;
+    font-size:12px;
+    padding:2px 0;
+}
+
+/* Button */
+.complete-btn{
+    background:#22c55e;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:12px;
+}
+
+.complete-btn:hover{
+    background:#16a34a;
+}
+
+/* Empty */
+.empty{
+    text-align:center;
+    padding:20px;
+    color:#64748b;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    table, thead, tbody, th, td, tr{
+        display:block;
+    }
+    th{
+        display:none;
+    }
+    tr{
+        margin-bottom:15px;
+        background:white;
+        border-radius:10px;
+        padding:10px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+     <h2 style="margin-left: 330px;font-size: 25px;">SkillSync AI - Intelligent Career Guidance & Skill Gap Analyzer</h2>
+    <div class="nav">
+        <a href="/dashboard" style="font-size: 20px; margin-right: 20px;">Back</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+<!-- Page Header -->
+<div class="page-header">
+    <!-- <h2>Learning Roadmap</h2> -->
+    <!-- <a href="/dashboard">⬅ Back to Dashboard</a> -->
+</div>
+
+<!-- Role Card -->
+<div class="card">
+
+    <h3>Learning Roadmap:</h3>
+    <p class="highlight">{{ role.role_name }}</p>
+
+    <h4>Missing Skills:</h4>
+
+    {% if missing_skills %}
+        {% for skill in missing_skills %}
+            <span class="badge">{{ skill.skill_name }}</span>
+        {% endfor %}
+    {% else %}
+        <p>No missing skills 🎉 You are job ready!</p>
+    {% endif %}
+
+</div>
+
+<!-- Table -->
+<table>
+
+<tr>
+    <th>Sr No</th>
+    <th>Skill</th>
+    <th>Course</th>
+    <th>Platform</th>
+    <th>Duration</th>
+    <th>Status</th>
+    <th>Progress</th>
+</tr>
+
+{% if courses %}
+
+{% for c in courses %}
+<tr>
+
+<td>{{ forloop.counter }}</td>
+<td>{{ c.skill.skill_name }}</td>
+<td>{{ c.course_name }}</td>
+<td>{{ c.platform }}</td>
+<td>{{ c.duration_weeks }} Week{{ c.duration_weeks|pluralize }}</td>
+
+<td>
+{% if c.skill.id in completed_skills %}
+    <span class="completed">Completed ✅</span>
+{% else %}
+    <span class="pending">Pending</span>
+{% endif %}
+</td>
+
+<td>
+
+{% if c.skill.id in completed_skills %}
+    100%
+{% else %}
+
+<div class="progress-container">
+
+    <div class="progress-bar">
+        <div class="progress-fill"
+        style="width:{{ progress_dict|get_item:c.skill.id|default:0 }}%;">
+            {{ progress_dict|get_item:c.skill.id|default:0 }}%
+        </div>
+    </div>
+
+    <form method="POST" action="/update-progress/{{ c.skill.id }}/">
+        {% csrf_token %}
+        <button class="complete-btn">+ Progress</button>
+    </form>
+
+</div>
+
+{% endif %}
+
+</td>
+
+</tr>
+{% endfor %}
+
+{% else %}
+
+<tr>
+<td colspan="7" class="empty" style="font-weight: bold;">No courses available</td>
+</tr>
+
+{% endif %}
+
+</table>
+
+</div>
+
+<script>
+// Row highlight
+const rows = document.querySelectorAll("table tr");
+
+rows.forEach((row, index) => {
+    if(index === 0) return;
+    row.addEventListener("click", () => {
+        rows.forEach(r => r.style.background = "");
+        row.style.background = "#e0ecff";
+    });
+});
+</script>
+
+</body>
+</html>

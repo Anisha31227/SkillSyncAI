@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Skill Gap Analysis</title>
+
+<style>
+
+/* BODY */
+body{
+    font-family:Segoe UI;
+    margin:0;
+    background:#f4f6fb;
+}
+
+/* COMMON HEADER */
+.header{
+    background:#1e3a8a;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header h2{
+    margin:0;
+}
+
+.nav a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.nav a:hover{
+    text-decoration:underline;
+}
+
+/* MAIN CONTAINER */
+.container{
+    padding:30px;
+}
+
+/* PAGE HEADER */
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.page-header h2{
+    margin:0;
+    color:#1e293b;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    border-radius:10px;
+    overflow:hidden;
+}
+
+th,td{
+    padding:15px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+th{
+    background:#2563eb;
+    color:white;
+}
+
+/* TAGS */
+.skill-tag{
+    display:inline-block;
+    background:#e2e8f0;
+    padding:5px 10px;
+    border-radius:5px;
+    margin:2px;
+    font-size:13px;
+}
+
+.missing{
+    background:#fee2e2;
+    color:#b91c1c;
+}
+
+/* PROGRESS */
+.progress{
+    width:120px;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+    height:12px;
+}
+
+.progress-bar{
+    height:12px;
+}
+
+/* BACK */
+.back{
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+      <h2 style="margin-left: 330px;font-size: 25px;">SkillSync AI - Intelligent Career Guidance & Skill Gap Analyzer</h2>
+    <div class="nav">
+        <a href="/dashboard" style="font-size: 20px; margin-right: 20px;">Back</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+<!-- PAGE TITLE -->
+<div class="page-header">
+    <h2>Skill Gap Analysis :</h2>
+    <!-- <a href="/dashboard">⬅ Back to Dashboard</a> -->
+</div>
+
+<table>
+
+<tr>
+<th>Job Role</th>
+<th>Required Skills</th>
+<th>Your Skills</th>
+<th>Missing Skills</th>
+<th>Match</th>
+</tr>
+
+{% for r in results %}
+
+<tr>
+
+<td><b>{{ r.role }}</b></td>
+
+<td>
+{% for s in r.required %}
+<span class="skill-tag">{{ s }}</span>
+{% endfor %}
+</td>
+
+<td>
+{% for s in r.your %}
+<span class="skill-tag">{{ s|title }}</span>
+{% endfor %}
+</td>
+
+<td>
+{% for s in r.missing %}
+<span class="skill-tag missing">{{ s }}</span>
+{% endfor %}
+</td>
+
+<td>
+
+<div class="progress">
+<div class="progress-bar"
+style="width:{{ r.match }}%; background:{{ r.color }};">
+</div>
+</div>
+
+<br>
+{{ r.match }}%
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>

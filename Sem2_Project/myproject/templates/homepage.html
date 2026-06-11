@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SkillGap AI - Skill Gap Analyzer</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+/* Navbar */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+color:#2563eb;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+}
+
+nav ul li{
+margin-left:30px;
+}
+
+nav ul li a{
+text-decoration:none;
+font-weight:500;
+color:#333;
+}
+
+nav ul li a:hover{
+color:#2563eb;
+}
+
+/* Buttons */
+
+.btn{
+padding:10px 20px;
+border-radius:5px;
+border:none;
+cursor:pointer;
+font-size:15px;
+}
+
+.login-btn{
+background:white;
+border:1px solid #2563eb;
+color:#2563eb;
+}
+
+.signup-btn{
+background:#2563eb;
+color:white;
+}
+
+/* Hero Section */
+
+.hero{
+height:90vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 80px;
+background:linear-gradient(120deg,#2563eb,#4f46e5);
+color:white;
+}
+
+.hero-text{
+max-width:500px;
+}
+
+.hero h1{
+font-size:48px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:18px;
+margin-bottom:25px;
+}
+
+.hero-buttons button{
+margin-right:15px;
+}
+
+/* Feature Section */
+
+.features{
+padding:80px 60px;
+background:#f5f7fb;
+text-align:center;
+}
+
+.features h2{
+font-size:32px;
+margin-bottom:40px;
+}
+
+.feature-container{
+display:flex;
+justify-content:center;
+gap:30px;
+}
+
+.card{
+background:white;
+padding:30px;
+width:260px;
+border-radius:10px;
+box-shadow:0 4px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+/* About Section */
+
+.about{
+padding:80px;
+text-align:center;
+}
+
+.about p{
+max-width:700px;
+margin:auto;
+font-size:18px;
+color:#555;
+}
+
+/* Footer */
+
+footer{
+background:#111827;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo" style="margin-left: 150px;font-size: 25px;">SkillSync AI - Intelligent Career Guidance & Skill Gap Analyzer</div>
+
+<nav>
+<ul>
+
+<li><a href="#">Home</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#about">About</a></li>
+
+<li>
+<button class="btn login-btn" onclick="goLogin()">Login</button>
+</li>
+
+<li>
+<button class="btn signup-btn" onclick="goSignup()">Sign Up</button>
+</li>
+
+</ul>
+</nav>
+
+</header>
+
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>Analyze Your Skills With AI</h1>
+
+<p>
+SkillGap AI helps you identify missing skills required for your dream career and suggests the best learning path.
+</p>
+
+<div class="hero-buttons">
+
+<button class="btn signup-btn" onclick="goSignup()">Get Started</button>
+
+<button class="btn login-btn" onclick="goLogin()">Login</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="features" id="features">
+
+<h2>Powerful Features</h2>
+
+<div class="feature-container">
+
+<div class="card">
+
+<h3>Skill Analysis</h3>
+
+<p>Compare your current skills with industry requirements using intelligent algorithms.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Career Guidance</h3>
+
+<p>Get personalized career suggestions based on your interests and abilities.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Course Recommendation</h3>
+
+<p>Discover courses and learning resources to close your skill gap.</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="about" id="about">
+
+<h2>About SkillGap AI</h2>
+<br>
+<p style="font-family:Georgia, 'Times New Roman', Times, serif;">
+SkillGap AI is a smart platform designed to help students and professionals
+identify missing skills required in the industry. The system analyzes your
+current skill set and recommends the best learning path to achieve your
+career goals.
+</p>
+
+</section>
+
+
+<footer>
+
+<p>© 2026 SkillSync AI - Intelligent Career Guidance & Skill Gap Analyzer | MCA Project</p>
+
+</footer>
+
+
+<script>
+
+function goLogin(){
+
+window.location.href="/login";
+
+}
+
+function goSignup(){
+
+window.location.href="/signup";
+
+}
+
+</script>
+
+</body>
+</html>

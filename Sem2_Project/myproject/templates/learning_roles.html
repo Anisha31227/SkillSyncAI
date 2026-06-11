@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Select Career Role</title>
+
+<style>
+
+body{
+    font-family:Segoe UI;
+    margin:0;
+    background:#f4f6fb;
+}
+
+/* COMMON HEADER */
+.header{
+    background:#1e3a8a;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header h2{
+    margin:0;
+}
+
+.nav a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.nav a:hover{
+    text-decoration:underline;
+}
+
+/* MAIN CONTAINER */
+.container{
+    padding:30px;
+}
+
+/* PAGE HEADER */
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.page-header h2{
+    margin:0;
+    color:#1e293b;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+    gap:20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    transition:0.3s;
+    cursor:pointer;
+    animation:fadeIn 0.5s ease-in-out;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* ROLE */
+.role{
+    font-size:18px;
+    font-weight:bold;
+    color:#2563eb;
+}
+
+/* MATCH */
+.match{
+    margin-top:10px;
+    display:inline-block;
+    background:#e0ecff;
+    color:#2563eb;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:14px;
+}
+
+/* BUTTON */
+.btn{
+    margin-top:15px;
+    display:inline-block;
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:8px 15px;
+    border-radius:6px;
+    font-size:14px;
+}
+
+.btn:hover{
+    background:#1e40af;
+}
+
+/* EMPTY */
+.empty{
+    text-align:center;
+    color:#64748b;
+    margin-top:50px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+   <h2 style="margin-left: 330px;font-size: 25px;">SkillSync AI - Intelligent Career Guidance & Skill Gap Analyzer</h2>
+    <div class="nav">
+        <a href="/dashboard" style="font-size: 20px; margin-right: 20px;">Back</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+<!-- PAGE TITLE -->
+<div class="page-header">
+    <h2>Select Career Role</h2>
+</div>
+
+{% if roles_with_match %}
+
+<div class="grid">
+
+{% for item in roles_with_match %}
+
+<div class="card" onclick="goToRole({{ item.role.id }})">
+
+    <div class="role">{{ item.role.role_name }}</div>
+
+    {% if item.match == 0 %}
+        <div class="match" style="background:#ffe4e6; color:#dc2626;">
+            No Match
+        </div>
+    {% else %}
+        <div class="match">
+            Match: {{ item.match }}%
+        </div>
+    {% endif %}
+
+    <br>
+
+    <a href="/roadmap/{{ item.role.id }}/" class="btn">
+        View Roadmap →
+    </a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<p class="empty" style="font-weight: bold;">No roles available</p>
+
+{% endif %}
+
+</div>
+
+<!-- JS -->
+<script>
+function goToRole(roleId){
+    window.location.href = "/roadmap/" + roleId + "/";
+}
+</script>
+
+</body>
+</html>

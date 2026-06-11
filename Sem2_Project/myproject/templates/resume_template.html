@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Professional Resume</title>
+
+<style>
+
+/* BODY */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin:0;
+    background:#f4f6fb;
+}
+
+/* COMMON HEADER */
+.header{
+    background:#1e3a8a;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header h2{
+    margin:0;
+}
+
+.nav a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.nav a:hover{
+    text-decoration:underline;
+}
+
+/* CONTAINER WRAPPER */
+.main{
+    padding:20px;
+}
+
+/* RESUME CONTAINER */
+.container {
+    max-width:900px;
+    margin:20px auto;
+    background:white;
+    display:flex;
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+    border-radius:10px;
+    overflow:hidden;
+}
+
+/* LEFT PANEL */
+.left {
+    width:32%;
+    background:#1e3a8a;
+    color:white;
+    padding:35px 25px;
+}
+
+.left h2 {
+    margin-bottom:8px;
+    font-size:24px;
+}
+
+.left p {
+    font-size:14px;
+    margin:4px 0;
+}
+
+.section {
+    margin-bottom:30px;
+}
+
+.section h3 {
+    color:white;
+    border-bottom:1px solid rgba(255,255,255,0.5);
+    padding-bottom:6px;
+    margin-bottom:12px;
+    font-size:16px;
+    text-transform:uppercase;
+}
+
+/* RIGHT PANEL */
+.right {
+    width:68%;
+    padding:35px 30px;
+}
+
+.right .section {
+    margin-bottom:25px;
+}
+
+.right h3 {
+    font-size:17px;
+    color:#1e3a8a;
+    border-bottom:2px solid #e5e7eb;
+    padding-bottom:6px;
+    margin-bottom:12px;
+    text-transform:uppercase;
+}
+
+/* Skills */
+.skill {
+    display:inline-block;
+    background:#e0ecff;
+    color:#1e3a8a;
+    padding:6px 14px;
+    margin:4px 6px 4px 0;
+    border-radius:25px;
+    font-size:13px;
+    font-weight:500;
+}
+
+/* Projects */
+.project {
+    margin-bottom:14px;
+}
+
+.project b {
+    color:#111;
+    font-size:14.5px;
+}
+
+/* Certifications */
+.cert {
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+/* Small text */
+.small {
+    font-size:13px;
+    color:#f9f4f4;
+}
+
+/* BUTTON */
+.print-btn {
+    margin-top:25px;
+    padding:10px 25px;
+    background:#1e3a8a;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:15px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.print-btn:hover {
+    background:#2563eb;
+}
+
+/* PRINT FIX */
+@media print {
+    .print-btn,
+    .header {
+        display:none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+         <h2 style="margin-left: 330px;font-size: 25px;">SkillSync AI - Intelligent Career Guidance & Skill Gap Analyzer</h2>
+    <div class="nav">
+        <a href="/dashboard" style="font-size: 20px; margin-right: 20px;">Back</a>
+    </div>
+</div>
+
+<div class="main">
+
+<div class="container">
+
+<!-- LEFT PANEL -->
+<div class="left">
+    <h2>{{ user.full_name }}</h2>
+
+    <div class="section">
+        <h3>Contact Details :</h3>
+        <p>📧 {{ user.email }}</p>
+        <p>📱 {{ user.phone }}</p>
+        <p>📍 {{ user.address }}</p>
+    </div>
+
+    <div class="section">
+        <h3>Education Details :</h3>
+        {% if user.ssc_percentage %}<p>SSC: {{ user.ssc_percentage }}%</p>{% endif %}
+        {% if user.hsc_percentage %}<p>HSC: {{ user.hsc_percentage }}%</p>{% endif %}
+        {% if user.education or user.degree_percentage %}
+        <p>{{ user.education }} : {{ user.degree_percentage }} %</p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h3>Hobbies </h3>
+        <p class="small">{{ user.hobbies }}</p>
+    </div>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="right">
+
+<div class="section">
+    <h3>Profile Summary</h3>
+    <p>{{ summary }}</p>
+</div>
+
+<div class="section">
+    <h3>Technical Skills</h3>
+    {% for s in skills %}
+    <span class="skill">{{ s }}</span>
+    {% endfor %}
+</div>
+
+<div class="section">
+    <h3>Projects</h3>
+    {% for p in projects %}
+    <div class="project">
+        <b>{{ p.title }}</b><br>
+        <span>{{ p.description }}</span><br>
+        <small>Tech: {{ p.technologies }}</small>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="section">
+    <h3>Certifications</h3>
+    {% for c in certifications %}
+    <div class="cert">
+        {{ c.name }} - {{ c.platform }} ({{ c.year }})
+    </div>
+    {% endfor %}
+</div>
+
+<button onclick="window.print()" class="print-btn">
+    Download 
+</button>
+
+</div>
+
+</div>
+</div>
+
+</body>
+</html>
